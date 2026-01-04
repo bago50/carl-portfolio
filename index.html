@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carl | Portfolio</title>
+    <link rel="icon" type="image/x-icon" href="480907171_1030265738936585_2580120597582411963_n.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --bg-color: #080808;
+            --container-bg: #121212;
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --accent-blue: #3b82f6;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --glow: 0 0 25px rgba(59, 130, 246, 0.4);
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --container-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-dim: #64748b;
+            --border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.3s ease; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        [dir="rtl"] { font-family: 'Cairo', sans-serif; }
+
+        /* الكارت الرئيسي */
+        .main-card {
+            width: 90%; max-width: 1000px; height: 600px;
+            background: var(--container-bg);
+            border-radius: 40px;
+            border: 1px solid var(--border-color);
+            position: relative; /* ضروري لجعل الأشرطة تلتصق داخله */
+            display: flex; flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        /* الشريط العلوي - داخل المربع */
+        .inner-header {
+            padding: 20px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* الشريط السفلي - داخل المربع */
+        .inner-footer {
+            padding: 15px;
+            display: flex; justify-content: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* محتوى الأقسام */
+        .content-area { flex: 1; display: flex; align-items: center; padding: 0 60px; position: relative; }
+        section { display: none; width: 100%; align-items: center; justify-content: space-between; gap: 30px; }
+        section.active { display: flex; animation: fadeIn 0.5s ease forwards; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* نصوص الهيرو */
+        .hero-text h1 { font-family: 'Space Grotesk', sans-serif; font-size: 4rem; line-height: 1; color: var(--accent-blue); margin-bottom: 10px; }
+        .hero-text p { color: var(--text-dim); margin-bottom: 25px; font-size: 1.1rem; }
+
+        .primary-btn {
+            background: var(--accent-blue); color: #fff; padding: 12px 28px;
+            border-radius: 12px; border: none; cursor: pointer; font-weight: 700;
+        }
+
+        /* صورة دائرية مثالية */
+        .avatar-box {
+            width: 280px; height: 280px; /* أبعاد متساوية */
+            border-radius: 50%; /* دائرة 100% */
+            border: 4px solid var(--accent-blue);
+            overflow: hidden;
+            box-shadow: var(--glow);
+            flex-shrink: 0; /* يمنع الضغط عليها */
+        }
+        .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* الشبكات */
+        .grid-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 100%; }
+        .box-item {
+            background: rgba(255,255,255,0.03); border: 1px solid var(--border-color);
+            padding: 20px; border-radius: 20px; text-align: center;
+            text-decoration: none; color: var(--text-main); display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .box-item:hover { border-color: var(--accent-blue); box-shadow: var(--glow); transform: translateY(-5px); }
+        .box-item i { color: var(--accent-blue); }
+
+        /* أزرار الناف بار */
+        .nav-pill { padding: 8px 25px; border-radius: 30px; color: var(--text-dim); cursor: pointer; font-weight: 600; }
+        .nav-pill.active { background: var(--text-main); color: var(--container-bg); }
+
+        .logo { font-family: 'Space Grotesk'; font-weight: 700; letter-spacing: 2px; }
+
+        @media (max-width: 800px) {
+            .main-card { height: auto; padding-bottom: 20px; }
+            section { flex-direction: column; text-align: center; }
+            .avatar-box { width: 180px; height: 180px; }
+            .grid-layout { grid-template-columns: repeat(2, 1fr); }
+            .content-area { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <header class="inner-header">
+            <div class="logo">C A R L</div>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <button onclick="toggleTheme()" id="themeBtn" style="background:none; border:none; color:inherit; cursor:pointer;"><i data-lucide="sun"></i></button>
+                <div onclick="toggleLang()" id="langBtn" style="cursor:pointer; font-weight:bold; font-size:0.8rem; border:1px solid var(--accent-blue); padding: 4px 12px; border-radius: 50px;">AR</div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <section id="home" class="active">
+                <div class="hero-text">
+                    <h2 id="l-greet">Hello, My Name Is</h2>
+                    <h1 id="l-name">CARL</h1>
+                    <p id="l-desc">Full Stack Developer | Cybersecurity Researcher</p>
+                    <button class="primary-btn" id="l-btn" onclick="navTo('skills', 1)">View My Skills</button>
+                </div>
+                <div class="avatar-box">
+                    <img src="480907171_1030265738936585_2580120597582411963_n.jpg" alt="Carl">
+                </div>
+            </section>
+
+            <section id="skills">
+                <div style="width: 100%;">
+                    <h1 id="l-sk-title" style="margin-bottom: 20px;">Skills</h1>
+                    <div class="grid-layout">
+                        <div class="box-item"><i data-lucide="code-2"></i><span id="sk-1">Web Construction</span></div>
+                        <div class="box-item"><i data-lucide="shield"></i><span id="sk-2">Security</span></div>
+                        <div class="box-item"><i data-lucide="database"></i><span id="sk-3">Database</span></div>
+                        <div class="box-item"><i data-lucide="terminal"></i><span id="sk-4">Linux</span></div>
+                        <div class="box-item"><i data-lucide="layers"></i><span id="sk-5">Software</span></div>
+                        <div class="box-item"><i data-lucide="cpu"></i><span id="sk-6">Systems</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact">
+                <div style="width: 100%;">
+                    <h1 id="l-ct-title" style="margin-bottom: 20px;">Contact</h1>
+                    <div class="grid-layout">
+                        <a href="https://x.com/samirbaroudi5" target="_blank" class="box-item"><i data-lucide="twitter"></i>X</a>
+                        <a href="https://www.instagram.com/sagan5023" target="_blank" class="box-item"><i data-lucide="instagram"></i>Instagram</a>
+                        <a href="https://www.facebook.com/share/1Bn1XE6Uga/" target="_blank" class="box-item"><i data-lucide="facebook"></i>Facebook</a>
+                        <a href="https://github.com/bago50" target="_blank" class="box-item"><i data-lucide="github"></i>Github</a>
+                        <a href="https://www.tiktok.com/@sagan5023" target="_blank" class="box-item"><i data-lucide="play"></i>TikTok</a>
+                        <a href="mailto:samirbaroudi51@gmail.com" class="box-item"><i data-lucide="mail"></i>Email Me</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="inner-footer">
+            <div style="display: flex; gap: 10px; background: rgba(255,255,255,0.05); padding: 5px; border-radius: 50px;">
+                <div class="nav-pill active" onclick="navTo('home', 0)" id="n-1">Home</div>
+                <div class="nav-pill" onclick="navTo('skills', 1)" id="n-2">Skills</div>
+                <div class="nav-pill" onclick="navTo('contact', 2)" id="n-3">Contact</div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        let lang = 'en';
+
+        const dict = {
+            en: { greet: "Hello, My Name Is", btn: "View My Skills", sk: "Skills", ct: "Contact", n1: "Home", n2: "Skills", n3: "Contact", sk1: "Web Construction", sk2: "Security", sk3: "Database", sk4: "Linux", sk5: "Software", sk6: "Systems", lBtn: "AR" },
+            ar: { greet: "مرحباً، أنا أدعى", btn: "عرض مهاراتي", sk: "مهاراتي", ct: "تواصل معي", n1: "الرئيسية", n2: "المهارات", n3: "اتصل بي", sk1: "بناء المواقع", sk2: "الأمن", sk3: "قواعد البيانات", sk4: "لينكس", sk5: "برمجيات", sk6: "أنظمة", lBtn: "EN" }
+        };
+
+        function navTo(id, idx) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-pill').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('.nav-pill')[idx].classList.add('active');
+        }
+
+        function toggleLang() {
+            lang = lang === 'en' ? 'ar' : 'en';
+            const d = dict[lang];
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('l-greet').innerText = d.greet;
+            document.getElementById('l-btn').innerText = d.btn;
+            document.getElementById('l-sk-title').innerText = d.sk;
+            document.getElementById('l-ct-title').innerText = d.ct;
+            document.getElementById('n-1').innerText = d.n1;
+            document.getElementById('n-2').innerText = d.n2;
+            document.getElementById('n-3').innerText = d.n3;
+            document.getElementById('langBtn').innerText = d.lBtn;
+            for(let i=1; i<=6; i++) document.getElementById(`sk-${i}`).innerText = d[`sk${i}`];
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') !== 'light';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeBtn').innerHTML = isDark ? '<i data-lucide="moon"></i>' : '<i data-lucide="sun"></i>';
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
